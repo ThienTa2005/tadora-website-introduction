@@ -80,9 +80,9 @@ button.hub-text-link { min-height: 44px; }
 .hub-hero-copy { padding-block: 12px; }
 .hub-hero .hub-hero-project { display: inline-flex; align-items: center; gap: 10px; color: #f2c9af; font-size: .78rem; font-weight: 780; letter-spacing: .12em; }
 .hub-hero-project span { width: 17px; height: 1px; background: currentColor; }
-.hub-hero .hub-hero-copy h1 { margin: 22px 0; color: var(--paper); font-size: clamp(2.55rem, 4.72vw, 4.45rem); line-height: 1.02; letter-spacing: -.065em; text-wrap: initial; }
-.hub-hero h1 em { display: block; font-style: normal; color: #fac5a2; }
-.hub-hero h1 em span { white-space: nowrap; }
+.hub-hero .hub-hero-copy h2 { margin: 22px 0; color: var(--paper); font-size: clamp(2.55rem, 4.72vw, 4.45rem); line-height: 1.02; letter-spacing: -.065em; text-wrap: initial; }
+.hub-hero h2 em { display: block; font-style: normal; color: #fac5a2; }
+.hub-hero h2 em span { white-space: nowrap; }
 .hub-hero .hub-hero-copy p { max-width: 460px; color: #efded0; font-size: clamp(.98rem, 1.45vw, 1.15rem); line-height: 1.62; }
 .hub-hero .hub-actions { margin-top: 26px; }
 .hub-hero-bento { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 12px; align-self: center; min-height: 0; height: clamp(305px, 33vw, 474px); }
@@ -292,7 +292,7 @@ footer.hub-footer { padding: clamp(28px, 5vw, 55px) 0 13px; border-top: 1px soli
 @media (max-width: 740px) {
   :root { --hub-nav-height: 62px; }
   .hub-hero-inner { grid-template-columns: minmax(0, 1fr); gap: 18px; min-height: 0; padding-block: 25px; }
-  .hub-hero .hub-hero-copy h1 { max-width: 540px; margin-block: 14px; font-size: clamp(2.4rem, 8.6vw, 4.15rem); }
+  .hub-hero .hub-hero-copy h2 { max-width: 540px; margin-block: 14px; font-size: clamp(2.4rem, 8.6vw, 4.15rem); }
   .hub-hero .hub-actions { margin-top: 17px; gap: 7px; }
   .hub-hero .hub-button { padding-inline: 13px; font-size: .8rem; }
   .hub-hero-bento { height: clamp(205px, 55vw, 365px); }

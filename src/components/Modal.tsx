@@ -1,9 +1,9 @@
 import { X } from 'lucide-react'
 import { ReactNode, useEffect, useId, useRef } from 'react'
 
-type Props = { open: boolean; title: string; onClose: () => void; children: ReactNode }
+type Props = { open: boolean; title: string; onClose: () => void; children: ReactNode; className?: string }
 
-export function Modal({ open, title, onClose, children }: Props) {
+export function Modal({ open, title, onClose, children, className }: Props) {
   const modalRef = useRef<HTMLDivElement>(null)
   const titleId = useId()
 
@@ -51,7 +51,7 @@ export function Modal({ open, title, onClose, children }: Props) {
   if (!open) return null
   return (
     <div className="modal-backdrop" role="presentation" onMouseDown={onClose}>
-      <div ref={modalRef} className="modal" role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1} onMouseDown={(event) => event.stopPropagation()}>
+      <div ref={modalRef} className={className ? `modal ${className}` : 'modal'} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1} onMouseDown={(event) => event.stopPropagation()}>
         <h2 id={titleId} className="sr-only">{title}</h2>
         <button className="icon-button modal-close" onClick={onClose} aria-label="Đóng hộp thoại"><X size={20} /></button>
         {children}

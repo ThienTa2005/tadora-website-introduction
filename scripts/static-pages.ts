@@ -1,9 +1,9 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import type { Plugin } from 'vite'
-import { catalog, featuredProducts } from '../src/data/products'
-import { responsiveImage } from '../src/lib/images'
-import { homeHeroSizes, notFound, origin, pageImage, pages, pageTitle, productPath, type PageMetadata } from '../src/lib/routes'
+import { dbcHeroPosters } from '../src/data/dbc'
+import { catalog } from '../src/data/products'
+import { notFound, origin, pageImage, pages, pageTitle, productPath, type PageMetadata } from '../src/lib/routes'
 
 const metaBlock = /<!-- page-meta:start -->[\s\S]*?<!-- page-meta:end -->/
 const entities: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }
@@ -31,7 +31,9 @@ function markup(html: string, page: PageMetadata) {
   const image = escape(pageImage(page))
   const is404 = page.path === notFound.path
   const schema = JSON.stringify(structuredData(page)).replace(/</g, '\\u003c')
-  const hero = responsiveImage(featuredProducts[0].image, 'product')
+  const posterPreloads = page.path === '/' ? dbcHeroPosters.map(({ media, srcSet, sizes }) => (
+    `<link rel="preload" as="image" media="${escape(media)}" imagesrcset="${escape(srcSet)}" imagesizes="${escape(sizes)}" fetchpriority="high" />`
+  )).join('\n  ') : ''
   return html.replace(metaBlock, () => `<!-- page-meta:start -->
   <title>${title}</title>
   <meta name="description" content="${description}" />
@@ -48,7 +50,7 @@ function markup(html: string, page: PageMetadata) {
   <meta name="twitter:title" content="${title}" />
   <meta name="twitter:description" content="${description}" />
   <meta name="twitter:image" content="${image}" />
-  ${page.path === '/' ? `<link rel="preload" as="image" imagesrcset="${escape(hero.srcSet)}" imagesizes="${homeHeroSizes}" fetchpriority="high" />` : ''}
+  ${posterPreloads}
   ${is404 ? '' : `<script type="application/ld+json">${schema}</script>`}
   <!-- page-meta:end -->`)
 }

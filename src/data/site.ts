@@ -10,6 +10,8 @@ export const site = {
     "Từ ý tưởng của đội Quá tam ba bận đến trải nghiệm kinh doanh số thực tế.",
   proposalUrl:
     "https://drive.google.com/drive/u/0/folders/1abZ4e4ZYDzEwMePisJGPl_BlFP3uDDFA",
+  semifinalProposalUrl:
+    "https://drive.google.com/drive/folders/1N_XLGo3iIpSllLc6OI_uV1_hqlxiCun_?usp=drive_link",
   logoVideoReady: true,
   logoVideo: {
     landscape: {
@@ -31,6 +33,6 @@ export const navItems = [
   { id: "team", label: "Đội ngũ" },
   { id: "journey", label: "Hành trình" },
   { id: "conversion", label: "Chuyển đổi Affiliate" },
-  { id: "activities", label: "Hoạt động" },
+  { id: "activities", label: "Video & poster" },
   { id: "about-us", label: "Liên hệ" },
 ];

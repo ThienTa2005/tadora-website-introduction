@@ -21,7 +21,7 @@ const project = [
   { hash: 'team', label: 'Đội ngũ thành viên' },
   { hash: 'magic', label: 'Đối tác MAGIC' },
   { hash: 'journey', label: 'Hành trình DBC 2026' },
-  { hash: 'activities', label: 'Hoạt động và thành tựu' },
+  { hash: 'activities', label: 'Video và poster đội thi' },
   { hash: 'proposal', label: 'Hồ sơ đề án' },
 ]
 

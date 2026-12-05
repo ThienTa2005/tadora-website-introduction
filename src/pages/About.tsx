@@ -19,11 +19,13 @@ import {
   School,
   Sparkles,
   Target,
+  Trophy,
   Users,
   Zap,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { LogoLockup } from "../components/LogoLockup";
+import { DbcMedia, DbcTimeline } from "../components/DbcCampaign";
 import { AffiliateButton } from "../components/Hub";
 import { projectActivity, projectResults } from "../data/project";
 import { productPath } from "../lib/routes";
@@ -66,9 +68,9 @@ const introFacts = [
   },
   {
     Icon: CalendarDays,
-    label: "Hành trình",
-    value: "2026",
-    detail: "Từ 01.10 đến 05.12",
+    label: "Thành tích DBC 2026",
+    value: "Bán kết",
+    detail: "Đã giành quyền tham dự",
     accent: false,
   },
   {
@@ -232,6 +234,9 @@ export default function About() {
                 Gặp đội ngũ <Users size={17} />
               </button>
             </motion.div>
+            <motion.a className="dbc-about-badge" href="#journey" variants={fadeUp}>
+              <Trophy size={18} aria-hidden="true" /> Đã vào Bán kết DBC 2026 <ArrowRight size={16} aria-hidden="true" />
+            </motion.a>
           </motion.div>
 
           <div
@@ -474,9 +479,8 @@ export default function About() {
                 <em>Chạm để khám phá.</em>
               </h2>
               <p>
-                Một điểm truy cập duy nhất cho toàn bộ hồ sơ và tài liệu của
-                đội {site.teamName} dành cho thương hiệu TADORA tại Cuộc thi
-                Sinh viên Kinh doanh số 2026.
+                Xem tài liệu vòng Bán kết và hồ sơ tổng hợp dự án TADORA của
+                đội {site.teamName} tại Cuộc thi Sinh viên Kinh doanh số 2026.
               </p>
               <div className="proposal-tags" aria-label="Thông tin đề án">
                 <span><FolderOpen /> Hồ sơ tổng hợp</span>
@@ -485,20 +489,23 @@ export default function About() {
               </div>
               <a
                 className="proposal-button"
-                href={site.proposalUrl}
+                href={site.semifinalProposalUrl}
                 target="_blank"
                 rel="noreferrer"
               >
                 <span className="proposal-button-icon">
-                  <FolderOpen />
+                  <Trophy aria-hidden="true" />
                 </span>
                 <span>
-                  <small>KHÁM PHÁ TRÊN GOOGLE DRIVE</small>
-                  <strong>Mở toàn bộ đề án</strong>
+                  <small>GOOGLE DRIVE · DBC 2026</small>
+                  <strong>Tài liệu vòng Bán kết</strong>
                 </span>
                 <span className="proposal-button-arrow">
-                  <ExternalLink />
+                  <ExternalLink aria-hidden="true" />
                 </span>
+              </a>
+              <a className="proposal-archive-link" href={site.proposalUrl} target="_blank" rel="noreferrer">
+                Mở hồ sơ tổng hợp <ExternalLink size={15} aria-hidden="true" />
               </a>
               <span className="proposal-note">
                 <i /> Mở trong tab mới · Nội dung được đồng bộ trên Drive
@@ -726,11 +733,13 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section journey-section" id="journey">
+      <DbcTimeline id="journey" detailed />
+
+      <section className="section journey-section">
         <div className="container">
           <div className="journey-heading">
             <div>
-              <span className="eyebrow">05 · OUR JOURNEY</span>
+              <span className="eyebrow">ĐỀ ÁN TADORA</span>
               <h2>
                 Từng bước nhỏ.
                 <br />
@@ -870,10 +879,10 @@ export default function About() {
         </div>
       </section>
 
-      <section className="hub-section hub-wrap" id="activities">
+      <DbcMedia id="activities" />
+
+      {(projectActivity.length > 0 || projectResults.length > 0) && <section className="hub-section hub-wrap">
         <div className="hub-heading"><h2>Hoạt động và thành tựu</h2></div>
-        <p>Hồ sơ đề án, website TADORA, danh mục và bộ video sản phẩm là các tài liệu dự án hiện có.</p>
-        <a className="hub-text-link" href="#proposal">Xem hồ sơ đề án</a>
         {projectActivity.length > 0 && (
           <div className="hub-card-grid">
             {projectActivity.map((item) => (
@@ -889,7 +898,7 @@ export default function About() {
         {projectResults.length > 0 && (
           <ul>{projectResults.map((item) => <li key={item.title}><a href={item.sourceUrl}>{item.title}</a> · {item.date}</li>)}</ul>
         )}
-      </section>
+      </section>}
 
       <section className="closing-section">
         <div className="closing-shell">

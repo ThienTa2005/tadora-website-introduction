@@ -9,6 +9,7 @@ import '@fontsource-variable/montserrat'
 import App from './App'
 import './styles/index.css'
 import './styles/hub.css'
+import './styles/dbc.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

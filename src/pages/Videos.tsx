@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ArrowRight, Play } from 'lucide-react'
 import { HubSection, PageHeading, SearchField, SelectField, normalizeSearch } from '../components/Hub'
 import { VideoCards } from '../components/VideoHub'
 import { TikTokCreatorLink } from '../components/TikTokCreatorLink'
@@ -31,6 +32,11 @@ export default function Videos() {
     <div className="hub-wrap">
       <PageHeading label="Video Review" title="Trải nghiệm thực tế cùng TADORA"
         description="Xem sản phẩm trong video dọc. Lọc theo sản phẩm, creator hoặc chủ đề bạn quan tâm." />
+      <a className="dbc-video-link" href="/about#activities">
+        <span className="dbc-video-link-icon"><Play size={20} fill="currentColor" aria-hidden="true" /></span>
+        <span><strong>Video giới thiệu đội Quá Tam Ba Bận</strong><small>DBC 2026 · Bản ngang và bản dọc</small></span>
+        <ArrowRight size={20} aria-hidden="true" />
+      </a>
       <aside className="hub-disclosure" id="tiktok">
         <strong>Kênh TikTok Affiliate của đội</strong>
         {officialCreators.length ? (

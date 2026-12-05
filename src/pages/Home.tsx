@@ -1,6 +1,7 @@
 import { BadgeCheck, Clapperboard, Compass, Music2 } from 'lucide-react'
 import { ArticleCard, Disclosure, HubSection, ProductCard, ProductImage, StickyAffiliate } from '../components/Hub'
 import { LogoLockup } from '../components/LogoLockup'
+import { DbcHero, DbcMedia, DbcTimeline } from '../components/DbcCampaign'
 import { VideoCards } from '../components/VideoHub'
 import { RecommendQuiz } from '../components/RecommendQuiz'
 import { needs } from '../data/needs'
@@ -18,11 +19,14 @@ export default function Home() {
   const affiliateProduct = featuredProducts.find((product) => activeAffiliate(product))
   return (
     <div className={`hub-home ${affiliateProduct ? 'hub-has-sticky' : ''}`}>
+      <DbcHero />
+      <DbcTimeline id="dbc-timeline" />
+      <DbcMedia id="dbc-media" />
       <section className="hub-hero">
         <div className="hub-wrap hub-hero-inner">
           <div className="hub-hero-copy">
             <a className="hub-hero-project" href="/about">TADORA <span /> DBC 2026</a>
-            <h1>Trải nghiệm thật – <em>Lựa chọn <span>thông minh</span></em></h1>
+            <h2>Trải nghiệm thật. <em>Lựa chọn <span>thông minh.</span></em></h2>
             <p>Cùng TADORA khám phá, trải nghiệm và lựa chọn những sản phẩm tiện ích phù hợp với cuộc sống mỗi ngày.</p>
             <div className="hub-actions">
               <a className="hub-button hub-button--light" href="/products">Khám phá sản phẩm</a>
@@ -33,7 +37,7 @@ export default function Home() {
             {featuredProducts.map((product, index) => (
               <a className={`hub-hero-tile hub-hero-tile--${index + 1}`} key={product.code} href={productPath(product)}>
                 <div className="hub-hero-picture">
-                  <ProductImage src={product.image} alt="" priority={index === 0}
+                  <ProductImage src={product.image} alt=""
                     sizes={index === 0 ? homeHeroSizes : '(max-width: 740px) 34vw, 220px'} />
                 </div>
                 <span>{product.name}</span>
