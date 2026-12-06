@@ -18,7 +18,7 @@ const VIEWPORTS = [
   { width: 1920, height: 1080 },
 ]
 const IMAGE_SELECTOR = '.hero-card img, .closing-product, .product-gallery img, .product-image img'
-const LEGACY_HEIGHT_SELECTORS = new Set(['img', '.hero-card img', '.closing-product', '.product-gallery img'])
+const LEGACY_HEIGHT_SELECTORS = new Set(['img', '.hero-card > img', '.closing-product', '.product-gallery img'])
 
 const server = spawn(process.execPath, [
   join(ROOT, 'node_modules', 'vite', 'bin', 'vite.js'),
@@ -64,13 +64,15 @@ const waitForImages = async (page, selector) => {
 const measureImages = (page) => page.locator(IMAGE_SELECTOR).evaluateAll((images) => images.map((image, index) => {
   const rect = image.getBoundingClientRect()
   const style = getComputedStyle(image)
-  const group = image.matches('.hero-card img')
-    ? 'hero-card'
-    : image.matches('.closing-product')
-      ? 'closing-product'
-      : image.matches('.product-gallery img')
-        ? 'product-gallery'
-        : 'product-image'
+  const group = image.matches('.hero-phone-poster')
+    ? 'hero-phone-poster'
+    : image.matches('.hero-card img')
+      ? 'hero-card'
+      : image.matches('.closing-product')
+        ? 'closing-product'
+        : image.matches('.product-gallery img')
+          ? 'product-gallery'
+          : 'product-image'
   const renderedRatio = rect.width ? rect.height / rect.width : 0
   const naturalRatio = image.naturalWidth ? image.naturalHeight / image.naturalWidth : 0
   return {
@@ -85,6 +87,7 @@ const measureImages = (page) => page.locator(IMAGE_SELECTOR).evaluateAll((images
     boxSizing: style.boxSizing,
     squarePass: renderedRatio >= 0.95 && renderedRatio <= 1.05,
     naturalPass: Math.abs(renderedRatio - naturalRatio) <= 0.05,
+    expectedShapePass: Math.abs(renderedRatio - (group === 'hero-phone-poster' ? 16 / 9 : 1)) <= 0.05,
   }
 }))
 
@@ -102,13 +105,15 @@ const measureLegacyLayout = async (page) => page.evaluate(async ({ selector, leg
   await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
   const result = [...document.querySelectorAll(selector)].map((image, index) => {
     const rect = image.getBoundingClientRect()
-    const group = image.matches('.hero-card img')
-      ? 'hero-card'
-      : image.matches('.closing-product')
-        ? 'closing-product'
-        : image.matches('.product-gallery img')
-          ? 'product-gallery'
-          : 'product-image'
+    const group = image.matches('.hero-phone-poster')
+      ? 'hero-phone-poster'
+      : image.matches('.hero-card img')
+        ? 'hero-card'
+        : image.matches('.closing-product')
+          ? 'closing-product'
+          : image.matches('.product-gallery img')
+            ? 'product-gallery'
+            : 'product-image'
     const renderedRatio = rect.width ? rect.height / rect.width : 0
     const naturalRatio = image.naturalWidth ? image.naturalHeight / image.naturalWidth : 0
     return {
@@ -140,6 +145,7 @@ const summarize = (records) => {
   }
   return [...groups].map(([key, ratios]) => {
     const [viewport, phase, group] = key.split('|')
+    const expectedRatio = group === 'hero-phone-poster' ? 16 / 9 : 1
     return {
       viewport,
       phase,
@@ -147,7 +153,7 @@ const summarize = (records) => {
       count: ratios.length,
       minRatio: Math.min(...ratios).toFixed(3),
       maxRatio: Math.max(...ratios).toFixed(3),
-      pass: ratios.every((ratio) => ratio >= 0.95 && ratio <= 1.05),
+      pass: ratios.every((ratio) => Math.abs(ratio - expectedRatio) <= 0.05),
     }
   })
 }
@@ -294,7 +300,7 @@ try {
       productVideoRequests: [...productVideoRequests],
       unexpectedProductVideoRequests: [...productVideoRequests].filter((url) => !new URL(url).pathname.startsWith('/videos/products/')),
     }
-    const afterFailures = after.filter((entry) => !entry.squarePass || !entry.naturalPass || entry.boxSizing !== 'border-box')
+    const afterFailures = after.filter((entry) => !entry.expectedShapePass || !entry.naturalPass || entry.boxSizing !== 'border-box')
     const result = { viewport: viewportName, overflow, notFound: [...notFound], consoleErrors, activeAnimations, productVideoState, navSpyFailures, afterFailures }
     viewportResults.push(result)
     if (afterFailures.length || navSpyFailures.length || overflow.hasHorizontalScrollbar || notFound.size || consoleErrors.length || activeAnimations || productVideoState.fullScreenLogoCount || productVideoState.navLogoCount !== 1 || productVideoState.reducedMotionNavVideoCount || productVideoState.eagerProductVideoRequests.length || productVideoState.unexpectedProductVideoRequests.length) exitCode = 1

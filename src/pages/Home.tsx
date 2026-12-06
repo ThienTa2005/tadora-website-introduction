@@ -1,4 +1,4 @@
-import { BadgeCheck, Clapperboard, Compass, Music2 } from 'lucide-react'
+import { Compass } from 'lucide-react'
 import { ArticleCard, Disclosure, HubSection, ProductCard, ProductImage, StickyAffiliate } from '../components/Hub'
 import { LogoLockup } from '../components/LogoLockup'
 import { DbcHero, DbcMedia, DbcTimeline } from '../components/DbcCampaign'
@@ -11,7 +11,7 @@ import { team } from '../data/team'
 import { videos } from '../data/videos'
 import { activeAffiliate } from '../lib/affiliate'
 import { responsiveImage } from '../lib/images'
-import { homeHeroSizes, productPath, reviewPath } from '../lib/routes'
+import { productPath, reviewPath } from '../lib/routes'
 
 const homeVideos = [...videos].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))).slice(0, 4)
 
@@ -22,37 +22,6 @@ export default function Home() {
       <DbcHero />
       <DbcTimeline id="dbc-timeline" />
       <DbcMedia id="dbc-media" />
-      <section className="hub-hero">
-        <div className="hub-wrap hub-hero-inner">
-          <div className="hub-hero-copy">
-            <a className="hub-hero-project" href="/about">TADORA <span /> DBC 2026</a>
-            <h2>Trải nghiệm thật. <em>Lựa chọn <span>thông minh.</span></em></h2>
-            <p>Cùng TADORA khám phá, trải nghiệm và lựa chọn những sản phẩm tiện ích phù hợp với cuộc sống mỗi ngày.</p>
-            <div className="hub-actions">
-              <a className="hub-button hub-button--light" href="/products">Khám phá sản phẩm</a>
-              <a className="hub-button hub-button--hero" href="#video-review"><Clapperboard size={17} aria-hidden="true" /> Xem video trải nghiệm</a>
-            </div>
-          </div>
-          <div className="hub-hero-bento" aria-label="Ba sản phẩm MAGIC nổi bật">
-            {featuredProducts.map((product, index) => (
-              <a className={`hub-hero-tile hub-hero-tile--${index + 1}`} key={product.code} href={productPath(product)}>
-                <div className="hub-hero-picture">
-                  <ProductImage src={product.image} alt=""
-                    sizes={index === 0 ? homeHeroSizes : '(max-width: 740px) 34vw, 220px'} />
-                </div>
-                <span>{product.name}</span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-      <div className="hub-principles">
-        <ul className="hub-wrap">
-          <li><Clapperboard aria-hidden="true" /> Review thực tế</li>
-          <li><BadgeCheck aria-hidden="true" /> Thông tin minh bạch</li>
-          <li><Music2 aria-hidden="true" /> Mua hàng qua TikTok Shop</li>
-        </ul>
-      </div>
       <div className="hub-wrap">
         <HubSection id="san-pham-noi-bat" title="Khám phá những sản phẩm nổi bật"
           description="Hai lựa chọn chăm sóc răng miệng và một chiếc bình cho nhu cầu hằng ngày."

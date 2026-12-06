@@ -14,8 +14,8 @@ export const creators: Creator[] = [
   },
   {
     id: 'tien17112005',
-    name: '@tien17112005',
-    accountUrl: 'https://www.tiktok.com/@tien17112005?_r=1&_t=ZS-9BfNPzJY2OS',
+    name: '@phepthuatwinemmazic',
+    accountUrl: 'https://www.tiktok.com/@phepthuatwinemmazic?lang=vi-VN',
     official: true,
   },
 ]

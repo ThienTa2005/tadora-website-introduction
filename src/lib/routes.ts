@@ -7,7 +7,6 @@ export const origin = `https://${site.domain}`
 export const productPath = (product: CatalogProduct) => `/products/${product.slug}`
 export const reviewPath = (article: Article) => `/reviews/${article.slug}`
 export const videoPath = (id: string) => `/videos?video=${encodeURIComponent(id)}`
-export const homeHeroSizes = '(max-width: 740px) 53vw, 380px'
 
 export type PageMetadata = {
   path: string

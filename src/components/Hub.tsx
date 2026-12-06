@@ -73,7 +73,7 @@ export function ProductCard({ product, position, showFeatured = false }: { produ
   return (
     <article className="hub-product">
       <a className="hub-card-image" href={productPath(product)} aria-label={product.name}>
-        <ProductImage src={product.image} alt={product.name} sizes="(max-width: 620px) 92vw, (max-width: 900px) 48vw, 390px" />
+        <ProductImage src={product.image} alt={product.name} sizes="(max-width: 620px) 32vw, (max-width: 900px) 48vw, 390px" />
       </a>
       <div className="hub-product-copy">
         <div className="hub-card-meta">
@@ -96,7 +96,7 @@ export function ArticleCard({ article }: { article: Article }) {
   return (
     <article className="hub-article">
       <a href={reviewPath(article)} className="hub-article-image" aria-label={article.title}>
-        <ProductImage src={article.image} alt="" sizes="(max-width: 620px) 92vw, 390px" />
+        <ProductImage src={article.image} alt="" sizes="(max-width: 620px) 32vw, 390px" />
       </a>
       <div className="hub-article-copy">
         <p className="hub-label">{article.category}</p>

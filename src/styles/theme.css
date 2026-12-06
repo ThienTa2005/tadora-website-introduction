@@ -1,0 +1,42 @@
+:root {
+  --page: #f7fafc;
+  --surface: #fff;
+  --tint: #edf4fa;
+  --hero-wash: #d9ebfc;
+  --edge: #c5d4e0;
+  --ink: #172c44;
+  --ink-raised: #223e5b;
+  --muted: #4e6175;
+  --action: #1d5692;
+  --accent-light: #b8dbf9;
+  --support: #2e572b;
+  --support-tint: #e9f2e3;
+  --line: color-mix(in srgb, var(--ink) 13%, transparent);
+  --inverse-line: color-mix(in srgb, var(--surface) 32%, transparent);
+  --shadow-soft: 0 2px 6px color-mix(in srgb, var(--ink) 4%, transparent), 0 14px 34px color-mix(in srgb, var(--ink) 8%, transparent);
+  --radius-control: 12px;
+  --radius-card: 18px;
+  --radius-panel: 24px;
+  --body: 'Be Vietnam Pro', sans-serif;
+  --display: 'Bricolage Grotesque Variable', var(--body);
+  --heading-tracking: -.035em;
+}
+
+@media (max-width: 740px) {
+  :root {
+    --page: #faf7f0;
+    --surface: #fffdf8;
+    --tint: #f1ebf3;
+    --hero-wash: #efe7f3;
+    --edge: #d9cfdf;
+    --ink: #2c2038;
+    --ink-raised: #453251;
+    --muted: #63566b;
+    --action: #55356d;
+    --accent-light: #e7d5f3;
+    --support: #584412;
+    --support-tint: #fbefc5;
+    --radius-card: 16px;
+    --radius-panel: 22px;
+  }
+}

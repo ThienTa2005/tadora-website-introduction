@@ -11,11 +11,8 @@ import {
   ArrowDown,
   ArrowRight,
   CalendarDays,
-  Cloud,
   ExternalLink,
-  FileText,
   FolderOpen,
-  Leaf,
   School,
   Sparkles,
   Target,
@@ -48,6 +45,8 @@ const fadeUp = {
   hidden: { opacity: 0, y: 28 },
   visible: { opacity: 1, y: 0 },
 };
+
+const heroProductPoster = "/assets/products/b-26-video-cover.webp";
 
 const journeyIcons = [Sparkles, School, Target, Zap, CalendarDays] as const;
 
@@ -192,7 +191,6 @@ export default function About() {
         aria-hidden="true"
       />
       <section className="hero" id="top">
-        <div className="hero-grain" aria-hidden="true" />
         <div className="hero-shell">
           <motion.div
             className="hero-copy"
@@ -263,14 +261,7 @@ export default function About() {
               <div className="hero-phone-screen">
                 <img
                   className="hero-phone-poster"
-                  src={
-                    responsiveImage("/assets/products/78.webp", "product").src
-                  }
-                  srcSet={
-                    responsiveImage("/assets/products/78.webp", "product")
-                      .srcSet
-                  }
-                  sizes="(min-width: 1281px) 340px, (min-width: 1051px) 310px, (min-width: 721px) 320px, 240px"
+                  src={heroProductPoster}
                   alt="Bàn chải điện Magic B26"
                   width="720"
                   height="1280"
@@ -278,7 +269,7 @@ export default function About() {
                 />
                 <HeroProductVideo
                   product={heroProduct}
-                  poster={imageVariant("/assets/products/78.webp", 960)}
+                  poster={heroProductPoster}
                 />
               </div>
             </motion.figure>
@@ -314,33 +305,6 @@ export default function About() {
                 loading="eager"
               />
             </motion.figure>
-            <motion.div
-              className="hero-seal"
-              style={{ x: heroLeftX, y: heroLeftY }}
-            >
-              <Leaf />
-              <span>
-                Curated
-                <br />
-                for daily life
-              </span>
-            </motion.div>
-          </div>
-        </div>
-        <div className="hero-marquee" aria-hidden="true">
-          <div>
-            <span>SMART LIVING</span>
-            <i>✦</i>
-            <span>YOUNG ENERGY</span>
-            <i>✦</i>
-            <span>DIGITAL COMMERCE</span>
-            <i>✦</i>
-            <span>TADORA 2026</span>
-            <i>✦</i>
-            <span>SMART LIVING</span>
-            <i>✦</i>
-            <span>YOUNG ENERGY</span>
-            <i>✦</i>
           </div>
         </div>
       </section>
@@ -452,124 +416,22 @@ export default function About() {
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.65 }}
           >
-            <span className="proposal-grid" aria-hidden="true" />
-            <motion.span
-              className="proposal-spotlight proposal-spotlight-one"
-              aria-hidden="true"
-              animate={reduceMotion ? {} : { x: [0, 32, 0], y: [0, -18, 0] }}
-              transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-            />
-            <motion.span
-              className="proposal-spotlight proposal-spotlight-two"
-              aria-hidden="true"
-              animate={reduceMotion ? {} : { x: [0, -24, 0], y: [0, 20, 0] }}
-              transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-            />
-
             <div className="proposal-copy">
-              <div className="proposal-topline">
-                <span className="eyebrow">02 · HỒ SƠ ĐỀ ÁN</span>
-                <span className="proposal-live">
-                  <i /> DRIVE LIVE
-                </span>
-              </div>
-              <h2>
-                Đề án TADORA.
-                <br />
-                <em>Chạm để khám phá.</em>
-              </h2>
-              <p>
-                Xem tài liệu vòng Bán kết và hồ sơ tổng hợp dự án TADORA của
-                đội {site.teamName} tại Cuộc thi Sinh viên Kinh doanh số 2026.
-              </p>
-              <div className="proposal-tags" aria-label="Thông tin đề án">
-                <span><FolderOpen /> Hồ sơ tổng hợp</span>
-                <span><Cloud /> Cập nhật trên Drive</span>
-                <span><Sparkles /> DBC 2026</span>
-              </div>
-              <a
-                className="proposal-button"
-                href={site.semifinalProposalUrl}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span className="proposal-button-icon">
-                  <Trophy aria-hidden="true" />
-                </span>
-                <span>
-                  <small>GOOGLE DRIVE · DBC 2026</small>
-                  <strong>Tài liệu vòng Bán kết</strong>
-                </span>
-                <span className="proposal-button-arrow">
-                  <ExternalLink aria-hidden="true" />
-                </span>
-              </a>
-              <a className="proposal-archive-link" href={site.proposalUrl} target="_blank" rel="noreferrer">
-                Mở hồ sơ tổng hợp <ExternalLink size={15} aria-hidden="true" />
-              </a>
-              <span className="proposal-note">
-                <i /> Mở trong tab mới · Nội dung được đồng bộ trên Drive
-              </span>
+              <span className="eyebrow">Hồ sơ dự thi DBC 2026</span>
+              <h2>Đề án TADORA</h2>
+              <p>Tài liệu dự án Bán hàng online của đội Quá Tam Ba Bận.</p>
             </div>
-
-            <div className="proposal-visual" aria-hidden="true">
-              <span className="proposal-orbit proposal-orbit-one" />
-              <span className="proposal-orbit proposal-orbit-two" />
-              <motion.div
-                className="proposal-float-card proposal-float-card-one"
-                animate={reduceMotion ? {} : { y: [0, -10, 0], rotate: [-4, -1, -4] }}
-                transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <span><FileText /></span>
-                <div><small>TÀI LIỆU</small><strong>Hồ sơ tổng hợp</strong></div>
-              </motion.div>
-              <motion.div
-                className="proposal-float-card proposal-float-card-two"
-                animate={reduceMotion ? {} : { y: [0, 9, 0], rotate: [4, 1, 4] }}
-                transition={{ duration: 5.6, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <span><Cloud /></span>
-                <div><small>TRẠNG THÁI</small><strong>Luôn sẵn sàng</strong></div>
-              </motion.div>
-
-              <motion.div
-                className="proposal-folder-wrap"
-                animate={reduceMotion ? {} : { y: [0, -12, 0], rotate: [-3, -.5, -3] }}
-                transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <div className="proposal-folder">
-                  <span className="proposal-folder-tab">QUÁ TAM BA BẬN · DBC 2026</span>
-                  <div className="proposal-folder-toolbar">
-                    <span /><span /><span />
-                    <small>drive.google.com</small>
-                  </div>
-                  <div className="proposal-folder-content">
-                    <span className="proposal-folder-cloud"><Cloud /></span>
-                    <small>PROJECT HUB</small>
-                    <strong>ĐỀ ÁN</strong>
-                    <span className="proposal-folder-sub">HỒ SƠ TỔNG HỢP</span>
-                    <span className="proposal-folder-line"><i /></span>
-                  </div>
-                </div>
-              </motion.div>
-
-              <motion.div
-                className="proposal-document proposal-document-back"
-                animate={reduceMotion ? {} : { y: [0, 8, 0], rotate: [9, 6, 9] }}
-                transition={{ duration: 6.2, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <span className="proposal-document-icon"><FileText /></span>
-                <small>DBC 2026</small>
-                <strong>TADORA</strong>
-                <span />
-                <span />
-                <span />
-              </motion.div>
-              <div className="proposal-badge">
-                <span className="proposal-badge-ring" />
-                <Sparkles />
-                <span>OPEN<br />PROJECT</span>
-              </div>
+            <div className="proposal-links">
+              <a className="proposal-button" href={site.semifinalProposalUrl} target="_blank" rel="noreferrer">
+                <Trophy aria-hidden="true" />
+                <span><strong>Tài liệu vòng Bán kết</strong><small>Google Drive</small></span>
+                <ExternalLink size={18} aria-hidden="true" />
+              </a>
+              <a className="proposal-button proposal-archive-link" href={site.proposalUrl} target="_blank" rel="noreferrer">
+                <FolderOpen aria-hidden="true" />
+                <span><strong>Mở hồ sơ tổng hợp</strong><small>Google Drive</small></span>
+                <ExternalLink size={18} aria-hidden="true" />
+              </a>
             </div>
           </motion.div>
         </div>

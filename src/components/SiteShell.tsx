@@ -127,6 +127,7 @@ export function SiteShell({ path, children }: { path: string; children: ReactNod
           </a>
           <button className="hub-menu-toggle" type="button" ref={toggle} aria-expanded={open} aria-controls="dieu-huong"
             aria-label={open ? 'Đóng menu' : 'Mở menu'} onClick={() => setOpen(!open)}>
+            <span aria-hidden="true">{open ? 'Đóng' : 'Menu'}</span>
             {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>
           <nav id="dieu-huong" ref={nav} className={`hub-nav-links ${open ? 'is-open' : ''}`} aria-label="Điều hướng chính">

@@ -25,24 +25,24 @@ export function DbcHero() {
     <section className="dbc-hero" aria-labelledby="dbc-title">
       <div className="hub-wrap dbc-hero-grid">
         <div className="dbc-hero-copy">
-          <p className="dbc-kicker"><span /> TADORA <span /> DIGITAL BUSINESS CONTEST 2026</p>
-          <h1 id="dbc-title">Quá Tam <span>Ba Bận</span></h1>
-          <p className="dbc-hero-news"><Trophy size={18} aria-hidden="true" /> Đã vào Bán kết DBC 2026</p>
+          <p className="dbc-kicker">Cuộc thi Sinh viên Kinh doanh số</p>
+          <h1 id="dbc-title"><span>Quá Tam</span>{' '}<span>Ba Bận</span></h1>
+          <a className="dbc-hero-news" href="#dbc-timeline"><Trophy size={18} aria-hidden="true" /> Đã vào Bán kết DBC 2026 <ArrowDown size={15} aria-hidden="true" /></a>
           <p className="dbc-hero-lead">Năm sinh viên PTIT cùng xây dựng TADORA, từ trải nghiệm sản phẩm MAGIC đến kinh doanh trên TikTok Shop.</p>
-          <div className="dbc-actions">
-            <a className="dbc-button dbc-button--primary" href="#dbc-media"><Play size={17} fill="currentColor" aria-hidden="true" /> Xem video của đội</a>
-            <a className="dbc-button dbc-button--outline" href="#dbc-timeline">Lịch thi <ArrowDown size={17} aria-hidden="true" /></a>
+          <div className="hub-actions dbc-actions">
+            <a className="hub-button hub-button--dark" href="#dbc-media"><Play size={17} fill="currentColor" aria-hidden="true" /> Xem video của đội</a>
+            <a className="hub-button hub-button--outline" href="/products">Khám phá sản phẩm <ArrowRight size={17} aria-hidden="true" /></a>
           </div>
         </div>
         <figure className="dbc-hero-poster">
           <div className="dbc-poster-mat">
             <picture>
               <source media={portrait.media} srcSet={portrait.srcSet} sizes={portrait.sizes} width={portrait.width} height={portrait.height} />
-              <source media="(max-width: 1020px)" srcSet={square.srcSet} sizes={square.sizes} width={square.width} height={square.height} />
+              <source media={square.media} srcSet={square.srcSet} sizes={square.sizes} width={square.width} height={square.height} />
               <img src={landscape.src} srcSet={landscape.srcSet} sizes={landscape.sizes} alt={dbcPosterAlt} width={landscape.width} height={landscape.height} fetchPriority="high" />
             </picture>
           </div>
-          <figcaption><span><strong>Đội Quá Tam Ba Bận</strong><small>PTIT · Bán hàng online</small></span><Sparkles size={22} aria-hidden="true" /></figcaption>
+          <figcaption>Học viện Công nghệ Bưu chính Viễn thông <span>·</span> Bán hàng online</figcaption>
         </figure>
       </div>
     </section>

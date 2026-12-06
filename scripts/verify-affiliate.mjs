@@ -9,7 +9,7 @@ const base = `http://${host}:${port}`
 const canonicalOrigin = 'https://tadora.id.vn'
 const creatorLinks = {
   '@nyu.gge': 'https://www.tiktok.com/@nyu.gge?_r=1&_t=ZS-9BfNP3LzPqz',
-  '@tien17112005': 'https://www.tiktok.com/@tien17112005?_r=1&_t=ZS-9BfNPzJY2OS',
+  '@phepthuatwinemmazic': 'https://www.tiktok.com/@phepthuatwinemmazic?lang=vi-VN',
 }
 const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--host', host, '--port', port, '--strictPort'], {
   stdio: ['ignore', 'pipe', 'pipe'],
