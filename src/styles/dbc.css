@@ -1,14 +1,13 @@
 :is(.dbc-timeline, .dbc-media)[id] { scroll-margin-top: calc(var(--hub-nav-height) + 12px); }
 
 .dbc-hero {
-  --hero-ink: #f2f6ff;
-  --hero-accent: #a9d7ff;
-  --hero-muted: #c9dbef;
-  --hero-edge: #617da7;
-  --hero-badge: #243f44;
-  --hero-badge-ink: #e2f3cc;
+  --hero-ink: var(--ink);
+  --hero-accent: var(--action);
+  --hero-muted: var(--muted);
+  --hero-badge: var(--support-tint);
+  --hero-badge-ink: var(--support);
   overflow: clip;
-  background: radial-gradient(ellipse at 89% 26%, #295684, transparent 62%), linear-gradient(115deg, #101c38, #193259);
+  background: radial-gradient(ellipse at 85% 12%, var(--hero-wash), transparent 66%), linear-gradient(120deg, #eef3ff 10%, #faeafa);
   color: var(--hero-ink);
   border-bottom: 1px solid var(--line);
 }
@@ -33,11 +32,11 @@
 
 .dbc-hero-copy h1 {
   margin-block: .18em .24em;
-  font-family: 'Unbounded Variable', var(--display);
-  font-size: clamp(2.55rem, 5.4vw, 5rem);
-  font-weight: 820;
-  letter-spacing: -.043em;
-  line-height: 1.13;
+  font-family: var(--display);
+  font-size: clamp(2.85rem, 6.8vw, 6rem);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1.03;
   text-transform: uppercase;
   text-wrap: initial;
 }
@@ -48,6 +47,7 @@
 
 .dbc-hero-copy h1 span:last-child {
   color: var(--hero-accent);
+  text-shadow: 0 .045em 0 var(--surface);
 }
 
 .dbc-hero-copy .dbc-hero-news, .dbc-about-badge {
@@ -70,14 +70,6 @@
 .dbc-hero-news svg { flex: none; }
 .dbc-hero-copy .dbc-hero-lead { max-width: 43ch; margin-top: 15px; color: var(--hero-muted); font-size: clamp(.9rem, 1.2vw, 1.03rem); line-height: 1.72; }
 .dbc-actions { gap: 9px; margin-top: 21px; }
-
-@media (min-width: 741px) {
-  .dbc-hero a:focus-visible { outline-color: var(--hero-accent); }
-  .dbc-hero .hub-button--dark { background: var(--hero-accent); color: #142847; }
-  .dbc-hero .hub-button--dark:hover { background: var(--hero-ink); color: #142847; }
-  .dbc-hero .hub-button--outline { border-color: var(--hero-edge); color: var(--hero-ink); }
-  .dbc-hero .hub-button--outline:hover { border-color: var(--hero-accent); background: #29486b; color: var(--hero-ink); }
-}
 
 .dbc-hero-poster {
   margin: 0;
@@ -175,10 +167,10 @@
     --hero-muted: var(--muted);
     --hero-badge: var(--support-tint);
     --hero-badge-ink: var(--support);
-    background: linear-gradient(146deg, #f0e3d5, #e8daef 85%);
+    background: linear-gradient(160deg, #e0edff, #f9edf8 42%, var(--hero-wash));
   }
   .dbc-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 21px; padding-block: 24px 28px; }
-  .dbc-hero-copy h1 { font-size: clamp(2.05rem, 10.5vw, 3.85rem); letter-spacing: -.04em; }
+  .dbc-hero-copy h1 { font-size: clamp(2.75rem, 13vw, 4.4rem); }
   .dbc-hero-copy .dbc-kicker { letter-spacing: .055em; }
   .dbc-hero-copy .dbc-hero-lead { margin-top: 10px; }
   .dbc-actions { margin-top: 17px; }

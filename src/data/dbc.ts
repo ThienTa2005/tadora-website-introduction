@@ -14,9 +14,9 @@ export const dbcSemiFinal = dbcSchedule[4]
 const asset = '/assets/dbc-2026/'
 
 export const dbcPosters = {
-  landscape: { label: 'Poster ngang', ratio: '16:9', src: `${asset}poster-bau-troi.webp`, small: `${asset}poster-bau-troi-720.webp`, width: 1920, height: 1080 },
-  square: { label: 'Poster vuông', ratio: '1:1', src: `${asset}poster-vuong.webp`, small: `${asset}poster-vuong-720.webp`, width: 900, height: 900 },
-  portrait: { label: 'Poster dọc', ratio: '9:16', src: `${asset}poster-doc.webp`, small: `${asset}poster-doc-720.webp`, width: 1080, height: 1920 },
+  landscape: { label: 'Poster ngang', ratio: '16:9', src: `${asset}poster-may-ngang.webp`, small: `${asset}poster-may-ngang-720.webp`, width: 1920, height: 1080 },
+  square: { label: 'Poster vuông', ratio: '1:1', src: `${asset}poster-may-vuong.webp`, small: `${asset}poster-may-vuong-720.webp`, width: 900, height: 900 },
+  portrait: { label: 'Poster dọc', ratio: '9:16', src: `${asset}poster-may-doc.webp`, small: `${asset}poster-may-doc-720.webp`, width: 1080, height: 1920 },
 } as const
 
 export const dbcPosterAlt = 'Poster đội Quá Tam Ba Bận tại DBC 2026 với năm thành viên Tiến, Thu, Nhung, Vui và Thiên'
